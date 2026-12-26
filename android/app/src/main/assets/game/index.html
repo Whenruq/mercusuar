@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mercusuar</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="sea" aria-label="Laut malam 3D dengan mercusuar, dirender Babylon.js"></canvas>
+
+<!-- v3 slim HUD: one strip, scene gets the screen. -->
+<div id="hud" aria-label="Status permainan">
+  <span id="hud-time">90 dtk</span><span class="hud-sep">·</span>
+  <span>Skor <strong id="hud-score">0</strong></span><span class="hud-sep">·</span>
+  <span>Kapal <strong id="hud-guided">0</strong></span><span class="hud-sep">·</span>
+  <span>Kabut <strong id="hud-fog">—</strong></span><span class="hud-sep">·</span>
+  <span>Laut <strong id="hud-sea">—</strong></span><span class="hud-sep">·</span>
+  <span id="hud-weather">Cerah</span>
+</div>
+
+<div id="weather-banner" hidden></div>
+
+<p id="waiting"><strong>Menunggu napasmu terbaca.</strong><br>
+Sandarkan HP, wajah dan dada atas terlihat, cahaya cukup.
+Begitu angka Napas muncul, kapal mulai menyeberang.</p>
+<p id="message" aria-live="polite"></p>
+
+<div id="zoom-controls" aria-label="Zoom kamera">
+  <button id="zoom-in" type="button" aria-label="Perbesar tampilan">+</button>
+  <button id="zoom-out" type="button" aria-label="Perkecil tampilan">−</button>
+</div>
+
+<script src="./vendor/babylon.js"></script>
+<script src="./game-rules.js"></script>
+<script src="./scene3d.js"></script>
+<script src="./audio.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

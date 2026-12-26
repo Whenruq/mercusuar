@@ -1,0 +1,21 @@
+node_modules/
+.env
+*.log
+
+# Android build output and local machine state. Never publish these:
+# the APKs are large, local.properties holds a machine path, and signing
+# notes describe where the debug keystore lives.
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/*.apk
+android/SIGNING-NOTE.md
+*.keystore
+*.jks
+
+# Internal working files, not part of the submission:
+demo/proof-*.jpg
+docs/DEMO-VIDEO-PLAN.md
+docs/DEV-POST-DRAFT.md

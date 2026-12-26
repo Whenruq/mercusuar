@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercusuar, a lighthouse you steer with breath and blinks</title>
+<meta name="description" content="A hands free lighthouse game driven by live Presage SmartSpectra signals. Breathing clears the fog, a blink flashes the lamp, pulse sets the sea.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Mercusuar</h1>
+  <p class="tagline">You are the lighthouse keeper on the Semarang coast. Your breathing clears the fog. Your blink flashes the lamp. Your pulse sets the sea. Guide every boat home before your shift ends.</p>
+</header>
+
+<main>
+  <section id="consent-card" aria-labelledby="consent-title">
+    <h2 id="consent-title">Before the camera opens</h2>
+    <ul>
+      <li>The camera starts only when you tick the box below and press Start. Nothing is captured before that.</li>
+      <li>Small frames go from this browser to the Mercusuar server you are connected to, where the Presage SmartSpectra SDK measures breathing, pulse, blinking, and talking. Frames are processed in memory and discarded. They are not stored, recorded, or shared.</li>
+      <li>SDK telemetry is switched off in this app. The SDK contacts Presage only to validate the server API key.</li>
+      <li>Press Stop and wipe session, or the W key, at any time. The camera closes, the SDK session is destroyed, the numbers on this page are wiped, and consent is revoked, so a new shift needs a fresh tick.</li>
+      <li>This is a game for general wellbeing and play. It does not diagnose, treat, or monitor any medical condition.</li>
+    </ul>
+    <label class="consent-label">
+      <input type="checkbox" id="consent">
+      I understand and I agree to start my camera for this game session.
+    </label>
+    <div class="row">
+      <button id="start" disabled>Start camera and shift</button>
+      <button id="stop" disabled>Stop and wipe session</button>
+    </div>
+    <p id="setup-note" class="note" role="status"></p>
+  </section>
+
+  <section id="stage" aria-label="Lighthouse game">
+    <div class="stage-wrap">
+      <canvas id="sea" aria-label="3D night sea with a lighthouse, rendered with Babylon.js"></canvas>
+      <p id="waiting" class="waiting">No live signal yet. The sea is empty and the fog is waiting for your breathing. Nothing moves until a real signal arrives.</p>
+    </div>
+    <div class="hud">
+      <div><span class="hud-label">Shift</span><strong id="hud-time">90s</strong></div>
+      <div><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+      <div><span class="hud-label">Boats home</span><strong id="hud-guided">0</strong></div>
+      <div><span class="hud-label">Fog</span><strong id="hud-fog">no signal</strong></div>
+      <div><span class="hud-label">Sea</span><strong id="hud-sea">no signal</strong></div>
+    </div>
+    <p id="message" aria-live="polite">Waiting for a live signal. Boats hold position until your breathing arrives.</p>
+    <p id="validation" class="note validation" aria-live="polite"></p>
+    <div class="row">
+      <button id="flash" disabled>Flash the lamp (tap or space)</button>
+      <button id="restart" disabled>Restart shift</button>
+    </div>
+    <p class="note">Blinking flashes the lamp hands free. The button and the space bar do the same job for anyone who prefers them, and the game says which one you used. Slow, steady breathing thins the fog. Fast breathing thickens it.</p>
+  </section>
+
+  <section id="signals" aria-labelledby="signals-title">
+    <h2 id="signals-title">Live signals from SmartSpectra</h2>
+    <dl>
+      <div><dt>Breathing rate</dt><dd id="sig-breathing">not measured yet</dd></div>
+      <div><dt>Pulse rate</dt><dd id="sig-pulse">not measured yet</dd></div>
+      <div><dt>HRV RMSSD</dt><dd id="sig-hrv">not measured yet</dd></div>
+      <div><dt>Blinking</dt><dd id="sig-blink">not measured yet</dd></div>
+      <div><dt>Talking</dt><dd id="sig-talking">not measured yet</dd></div>
+    </dl>
+    <p class="note">Every number here comes from the SDK or stays blank. Mercusuar never fills a gap with a guess.</p>
+    <video id="preview" autoplay muted playsinline aria-label="Your camera preview"></video>
+  </section>
+
+  <section aria-labelledby="access-title">
+    <h2 id="access-title">Play your way</h2>
+    <div class="row">
+      <label><input type="checkbox" id="reduced-motion"> Reduce motion</label>
+      <label><input type="checkbox" id="large-text"> Large text</label>
+      <label><input type="checkbox" id="sound"> Sound cues</label>
+    </div>
+    <p class="note">The lamp fades gently instead of strobing. Status changes are announced in text. Sound is off unless you turn it on.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with the Presage SmartSpectra SDK and the Babylon.js 3D engine for the Presage SmartSpectra SDK Challenge, Round Two. Drag the sea to look around. Mercusuar is the Indonesian word for lighthouse.</p>
+</footer>
+
+<script src="/vendor/babylon.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
