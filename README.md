@@ -35,7 +35,7 @@ Phone performance is budgeted, not hoped for. Render resolution caps at 1.5 time
 
 ## How the SDK is integrated
 
-The Android app requests the breathing and cardio metric bundles plus blinking, talking, and expressions, with SDK telemetry switched off (`enableTelemetry = false`) and image output disabled (`imageOutputEnabled = false`). The native side reads four signals for the game, breathing rate, pulse rate, blinking, and talking, and passes a small snapshot to the Babylon.js game about ten times a second. Fields the SDK has not produced yet stay missing and show as dashes. They are never filled in with a plausible number.
+The Android app requests the breathing and cardio metric bundles plus blinking and talking, with SDK telemetry switched off (`enableTelemetry = false`) and image output disabled (`imageOutputEnabled = false`). The native side reads four signals for the game, breathing rate, pulse rate, blinking, and talking, and passes a small snapshot to the Babylon.js game about ten times a second. Fields the SDK has not produced yet stay missing and show as dashes. They are never filled in with a plausible number.
 
 Blinks pass a 900 millisecond rising edge debounce, so natural blinking and a held closed eye cannot retrigger the lamp. Fog eases toward each measured breathing rate instead of jumping on one noisy sample. SDK validation status becomes plain guidance on screen, closer, further, centre your face, more light, so the player knows what to fix instead of staring at a frozen number. The game rules are pure functions with 14 tests, including one that proves no boat can move or score before a live signal exists.
 

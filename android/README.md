@@ -169,7 +169,7 @@ interception and the player types their own key in the app.
 - Permissions: `CAMERA` and `INTERNET` only. No analytics.
 - SDK telemetry disabled (`enableTelemetry = false`),
   `imageOutputEnabled = false`, front camera, requested metrics are the
-  breathing and cardio bundles plus `BLINKING`, `TALKING`, `EXPRESSIONS`.
+  breathing and cardio bundles plus `BLINKING` and `TALKING`.
 
 ## Key and privacy
 

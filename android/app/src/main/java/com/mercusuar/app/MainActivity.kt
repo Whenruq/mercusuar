@@ -298,7 +298,7 @@ class MainActivity : ComponentActivity() {
         sdk.config.requestedMetrics =
             SmartSpectraConfig.breathingMetrics +
                 SmartSpectraConfig.cardioMetrics +
-                listOf(MetricType.BLINKING, MetricType.TALKING, MetricType.EXPRESSIONS)
+                listOf(MetricType.BLINKING, MetricType.TALKING)
         sdk.useCamera(CameraSelection.Front)
         // Audio starts from this Start tap only (autoplay policy); if the
         // WebView still holds it suspended, the first lamp/sea tap resumes.
